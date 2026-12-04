@@ -25,6 +25,7 @@ import {
 import { BOOKING_ADDONS, formatHourLabel } from "@/lib/constants";
 import { useAuth } from "@/components/AuthContext";
 import { FadeReveal } from "@/components/Reveal";
+import { BookingPolicyFaq } from "@/components/BookingPolicyFaq";
 
 interface FieldInfo {
   id: string;
@@ -690,6 +691,9 @@ function BookPageInner() {
           </div>
         </div>
       </div>
+
+      {/* Policy & FAQ Accordions */}
+      <BookingPolicyFaq />
 
       {/* Admin Booked-Slot Inspector Modal */}
       <AnimatePresence>
