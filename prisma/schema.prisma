@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  phone        String    @unique
+  passwordHash String
+  role         String    @default("PLAYER") // PLAYER | ADMIN
+  bookings     Booking[]
+  createdAt    DateTime  @default(now())
+}
+
+model Field {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  name         String
+  format       String        // 5v5 | 7v7
+  dimensions   String
+  surface      String
+  basePriceBdt Int
+  peakPriceBdt Int
+  description  String
+  heroImage    String
+  isActive     Boolean       @default(true)
+  bookings     Booking[]
+  blockedSlots BlockedSlot[]
+}
+
+model Booking {
+  id                 String      @id @default(cuid())
+  bookingCode        String      @unique
+  activeSlotKey      String?     @unique // "${fieldId}_${date}_${hour}" when active, null when cancelled
+  userId             String
+  user               User        @relation(fields: [userId], references: [id])
+  fieldId            String
+  field              Field       @relation(fields: [fieldId], references: [id])
+  date               String      // YYYY-MM-DD
+  hour               Int         // 6..23
+  totalPriceBdt      Int
+  advancePaidBdt     Int
+  paymentMethod      String      // BKASH | NAGAD | CARD
+  paymentStatus      String      @default("PARTIAL") // PENDING | PARTIAL | PAID
+  transactionId      String?     // bKash/Nagad Merchant TrxID
+  gatewayRef         String?     // Gateway paymentID / orderId
+  status             String      @default("CONFIRMED") // CONFIRMED | CANCELLED | COMPLETED
+  addonsJson         String      @default("[]")
+  lookingForOpponent Boolean     @default(false)
+  teamName           String?
+  squadCount         Int         @default(10)
+  rsvps              SquadRsvp[]
+  createdAt          DateTime    @default(now())
+}
+
+model SquadRsvp {
+  id         String   @id @default(cuid())
+  bookingId  String
+  booking    Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  playerName String
+  status     String   @default("IN") // IN | OUT
+  createdAt  DateTime @default(now())
+}
+
+model BlockedSlot {
+  id      String @id @default(cuid())
+  fieldId String
+  field   Field  @relation(fields: [fieldId], references: [id])
+  date    String
+  hour    Int
+  reason  String @default("Maintenance")
+
+  @@unique([fieldId, date, hour])
+}
+
+model TournamentRegistration {
+  id             String   @id @default(cuid())
+  teamName       String
+  captainName    String
+  phone          String
+  format         String
+  tournamentName String
+  status         String   @default("PENDING")
+  createdAt      DateTime @default(now())
+}
