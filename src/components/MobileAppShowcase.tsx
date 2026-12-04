@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { QRCodeSVG } from "qrcode.react";
@@ -12,7 +10,6 @@ import {
   Wallet,
   Star,
   Smartphone,
-  ArrowRight,
   MapPin,
 } from "lucide-react";
 import { FadeReveal } from "./Reveal";
@@ -24,21 +21,18 @@ export function MobileAppShowcase({
   alphaOpen?: number;
   betaOpen?: number;
 }) {
-  const [screen, setScreen] = useState<"book" | "pass" | "angles">("book");
-  const [selectedPitch, setSelectedPitch] = useState<"5v5" | "7v7">("5v5");
-
   return (
     <section className="relative mx-auto max-w-7xl overflow-hidden px-4 py-20 sm:px-6">
-      {/* Subtle background grid & glow matching reference */}
+      {/* Subtle background grid & glow */}
       <div className="pitch-grid-bg pointer-events-none absolute inset-0 rounded-3xl opacity-40" />
       <div className="pointer-events-none absolute -right-24 top-1/4 h-96 w-96 rounded-full bg-emerald-500/15 blur-[120px]" />
 
       <div className="relative z-10 grid items-center gap-12 lg:grid-cols-12">
-        {/* LEFT COLUMN */}
+        {/* LEFT COLUMN — Cleanly Aligned Info & Store Preview */}
         <FadeReveal className="lg:col-span-6">
           <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.2em] text-lime-400">
             <span className="h-[2px] w-7 bg-lime-400" />
-            MOBILE APP &amp; PWA
+            MOBILE APP • COMING SOON
           </div>
 
           <h2 className="font-display mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -49,7 +43,7 @@ export function MobileAppShowcase({
           </h2>
 
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base">
-            The official <strong className="text-white">TurfX Arena</strong> experience for
+            The official <strong className="text-white">TurfX Arena</strong> mobile app for
             Zindabazar, Sylhet — reserve Field 1 (5v5) or Field 2 (7v7), pay via
             bKash/Nagad/Card, and walk in with your QR Gate Pass.
           </p>
@@ -101,66 +95,59 @@ export function MobileAppShowcase({
                 <Star key={i} className="h-3.5 w-3.5 fill-lime-400" />
               ))}
             </div>
-            <span className="font-semibold text-zinc-200">4.9 Rating</span>
+            <span className="font-semibold text-zinc-200">4.9 Preview</span>
             <span>•</span>
             <span>Zindabazar, Sylhet</span>
             <span>•</span>
-            <span>FIFA-Grade Indoor</span>
+            <span>iOS &amp; Android</span>
           </div>
 
-          {/* Store Badges */}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link
-              href="/book"
-              className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-lime-400 to-emerald-400 px-5 py-3 text-black shadow-lg shadow-emerald-500/20 transition hover:brightness-110"
-            >
-              <Smartphone className="h-5 w-5" />
-              <div className="text-left leading-tight">
-                <div className="text-[9px] font-bold uppercase tracking-wider opacity-80">
-                  Web App &amp; Android
+          {/* Balanced Store Badges + QR Preview Card */}
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="flex flex-col justify-between gap-2.5">
+              <div className="flex items-center gap-3 rounded-2xl border border-lime-400/30 bg-gradient-to-r from-lime-400/15 to-emerald-400/10 px-4 py-3 text-white">
+                <Smartphone className="h-5 w-5 shrink-0 text-lime-400" />
+                <div className="leading-tight">
+                  <div className="text-[9px] font-bold uppercase tracking-wider text-lime-300">
+                    Coming Soon
+                  </div>
+                  <div className="font-display text-sm font-black">Google Play</div>
                 </div>
-                <div className="font-display text-sm font-black">Launch TurfX App</div>
               </div>
-            </Link>
 
-            <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.04] px-5 py-3 text-zinc-300">
-              <div className="text-left leading-tight">
-                <div className="text-[9px] font-bold uppercase tracking-wider text-zinc-500">
-                  Coming Soon
-                </div>
-                <div className="font-display text-sm font-bold text-zinc-200">
-                  iOS App Store
+              <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.04] px-4 py-3 text-zinc-300">
+                <Smartphone className="h-5 w-5 shrink-0 text-zinc-400" />
+                <div className="leading-tight">
+                  <div className="text-[9px] font-bold uppercase tracking-wider text-zinc-500">
+                    Coming Soon
+                  </div>
+                  <div className="font-display text-sm font-bold text-zinc-200">
+                    App Store
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Scan QR Card */}
-          <div className="glass-card mt-5 inline-flex items-center gap-4 rounded-2xl p-3.5">
-            <div className="rounded-xl bg-white p-1.5">
-              <QRCodeSVG value="https://turfx-sylhet.app/book" size={56} />
-            </div>
-            <div>
-              <div className="font-display text-sm font-bold text-white">
-                Scan to Book on Phone
+            <div className="glass-card flex items-center gap-3.5 rounded-2xl p-3.5">
+              <div className="shrink-0 rounded-xl bg-white p-1.5">
+                <QRCodeSVG value="https://turfx-sylhet.app" size={64} />
               </div>
-              <div className="text-xs text-zinc-400">
-                Instant access to TurfX Arena Sylhet
+              <div>
+                <div className="font-display text-sm font-bold text-white">
+                  App Preview QR
+                </div>
+                <p className="mt-0.5 text-[11px] leading-snug text-zinc-400">
+                  Mobile app launching soon for Sylhet players.
+                </p>
               </div>
-              <Link
-                href="/book"
-                className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-lime-400 hover:underline"
-              >
-                Open Live Slots <ArrowRight className="h-3 w-3" />
-              </Link>
             </div>
           </div>
         </FadeReveal>
 
-        {/* RIGHT COLUMN — DUAL IPHONE MOCKUPS */}
+        {/* RIGHT COLUMN — STATIC DUAL IPHONE APP PREVIEW */}
         <FadeReveal delay={0.15} className="relative flex flex-col items-center lg:col-span-6">
           <div className="relative flex w-full max-w-[440px] items-center justify-center py-4">
-            {/* Back Tilted Phone */}
+            {/* Back Tilted Phone (QR Pass Preview) */}
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -185,11 +172,11 @@ export function MobileAppShowcase({
               </div>
             </motion.div>
 
-            {/* Front Primary iPhone */}
+            {/* Front Primary iPhone (Static App Design Preview) */}
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-              className="relative z-10 w-[290px] rounded-[42px] border-[3px] border-zinc-700/80 bg-[#080e0b] p-2.5 shadow-[0_30px_80px_rgba(16,185,129,0.22)] sm:w-[305px]"
+              className="pointer-events-none relative z-10 w-[290px] select-none rounded-[42px] border-[3px] border-zinc-700/80 bg-[#080e0b] p-2.5 shadow-[0_30px_80px_rgba(16,185,129,0.22)] sm:w-[305px]"
             >
               {/* Dynamic Island */}
               <div className="mx-auto mb-2 h-5 w-24 rounded-full bg-black" />
@@ -207,179 +194,69 @@ export function MobileAppShowcase({
                     </div>
                   </div>
                   <span className="flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[9px] font-bold text-emerald-300">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lime-400" />
-                    Live
+                    <span className="h-1.5 w-1.5 rounded-full bg-lime-400" />
+                    Preview
                   </span>
                 </div>
 
-                {/* Interactive Screen Content */}
-                <div className="p-3.5">
-                  {screen === "book" && (
-                    <div className="space-y-3">
-                      <div className="relative h-28 overflow-hidden rounded-2xl">
-                        <Image
-                          src={
-                            selectedPitch === "5v5"
-                              ? "/images/field-1-5v5.jpg"
-                              : "/images/field-2-7v7.jpg"
-                          }
-                          alt="TurfX Mobile Pitch"
-                          fill
-                          className="object-cover"
-                          sizes="300px"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-                        <div className="absolute bottom-2.5 left-3 right-3 flex items-end justify-between">
-                          <div>
-                            <div className="text-[10px] font-bold text-lime-400">
-                              {selectedPitch === "5v5" ? "FIELD 1 • 5v5" : "FIELD 2 • 7v7"}
-                            </div>
-                            <div className="font-display text-sm font-black text-white">
-                              {selectedPitch === "5v5" ? "Arena Alpha" : "Arena Beta"}
-                            </div>
-                          </div>
-                          <div className="font-mono text-xs font-bold text-emerald-300">
-                            {selectedPitch === "5v5" ? "৳2,200+" : "৳3,200+"}
-                          </div>
+                {/* App Screen Body */}
+                <div className="space-y-3 p-3.5">
+                  <div className="relative h-28 overflow-hidden rounded-2xl">
+                    <Image
+                      src="/images/field-1-5v5.jpg"
+                      alt="TurfX Mobile Pitch"
+                      fill
+                      className="object-cover"
+                      sizes="300px"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                    <div className="absolute bottom-2.5 left-3 right-3 flex items-end justify-between">
+                      <div>
+                        <div className="text-[10px] font-bold text-lime-400">
+                          FIELD 1 • 5v5
+                        </div>
+                        <div className="font-display text-sm font-black text-white">
+                          Arena Alpha
                         </div>
                       </div>
-
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                        Step 1 • Choose Pitch
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedPitch("5v5")}
-                          className={`rounded-xl border p-2.5 text-left transition ${
-                            selectedPitch === "5v5"
-                              ? "border-lime-400 bg-lime-400/15"
-                              : "border-white/10 bg-white/[0.03]"
-                          }`}
-                        >
-                          <div className="text-[11px] font-bold text-white">Arena Alpha</div>
-                          <div className="font-mono text-[10px] text-lime-300">
-                            5v5 • ৳2,200
-                          </div>
-                          <div className="mt-1 text-[9px] text-emerald-400">
-                            {alphaOpen} open today
-                          </div>
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => setSelectedPitch("7v7")}
-                          className={`rounded-xl border p-2.5 text-left transition ${
-                            selectedPitch === "7v7"
-                              ? "border-lime-400 bg-lime-400/15"
-                              : "border-white/10 bg-white/[0.03]"
-                          }`}
-                        >
-                          <div className="text-[11px] font-bold text-white">Arena Beta</div>
-                          <div className="font-mono text-[10px] text-lime-300">
-                            7v7 • ৳3,200
-                          </div>
-                          <div className="mt-1 text-[9px] text-emerald-400">
-                            {betaOpen} open today
-                          </div>
-                        </button>
-                      </div>
-
-                      <Link
-                        href={`/book?field=${selectedPitch}`}
-                        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-lime-400 py-2.5 text-xs font-extrabold text-black"
-                      >
-                        Select Time Slot <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </div>
-                  )}
-
-                  {screen === "pass" && (
-                    <div className="space-y-3 py-2 text-center">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
-                        Digital QR Entry Pass
-                      </div>
-                      <div className="mx-auto inline-block rounded-2xl bg-white p-3">
-                        <QRCodeSVG value="TURFX:TX-7031" size={120} />
-                      </div>
-                      <div className="font-mono text-sm font-black text-lime-400">
-                        #TX-7031
-                      </div>
-                      <div className="text-[11px] text-zinc-300">
-                        Arena Beta (7v7) • 7:00 PM – 8:00 PM
-                      </div>
-                      <div className="rounded-xl bg-emerald-500/15 py-2 text-[10px] font-semibold text-emerald-300">
-                        bKash Paid • Scan at Zindabazar Gate
+                      <div className="font-mono text-xs font-bold text-emerald-300">
+                        ৳2,200+
                       </div>
                     </div>
-                  )}
+                  </div>
 
-                  {screen === "angles" && (
-                    <div className="space-y-2.5">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
-                        Multi-Angle Pitch Views
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                    Step 1 • Choose Pitch
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="rounded-xl border border-lime-400 bg-lime-400/15 p-2.5 text-left">
+                      <div className="text-[11px] font-bold text-white">Arena Alpha</div>
+                      <div className="font-mono text-[10px] text-lime-300">
+                        5v5 • ৳2,200
                       </div>
-                      <div className="grid grid-cols-2 gap-2">
-                        {[
-                          { img: "/images/field-1-5v5.jpg", lbl: "F1 Corner" },
-                          { img: "/images/field-2-7v7.jpg", lbl: "F2 Broadcast" },
-                          { img: "/images/angle-goalpost.jpg", lbl: "Goalpost" },
-                          { img: "/images/angle-lounge.jpg", lbl: "VIP Lounge" },
-                        ].map((a) => (
-                          <div
-                            key={a.lbl}
-                            className="relative aspect-[16/11] overflow-hidden rounded-xl"
-                          >
-                            <Image
-                              src={a.img}
-                              alt={a.lbl}
-                              fill
-                              className="object-cover"
-                              sizes="140px"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                            <span className="absolute bottom-1.5 left-2 text-[9px] font-bold text-white">
-                              {a.lbl}
-                            </span>
-                          </div>
-                        ))}
+                      <div className="mt-1 text-[9px] text-emerald-400">
+                        {alphaOpen} open today
                       </div>
-                      <Link
-                        href="/fields"
-                        className="block rounded-xl bg-white/10 py-2 text-center text-[11px] font-bold text-white"
-                      >
-                        Open Interactive Radar →
-                      </Link>
                     </div>
-                  )}
+
+                    <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5 text-left">
+                      <div className="text-[11px] font-bold text-white">Arena Beta</div>
+                      <div className="font-mono text-[10px] text-lime-300">
+                        7v7 • ৳3,200
+                      </div>
+                      <div className="mt-1 text-[9px] text-emerald-400">
+                        {betaOpen} open today
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl bg-gradient-to-r from-emerald-500 to-lime-400 py-2.5 text-center text-xs font-extrabold text-black">
+                    Select Time Slot →
+                  </div>
                 </div>
               </div>
             </motion.div>
-          </div>
-
-          {/* Interactive Screen Switcher Dots */}
-          <div className="mt-4 flex items-center gap-2">
-            {(
-              [
-                { id: "book", label: "Book" },
-                { id: "pass", label: "QR Pass" },
-                { id: "angles", label: "Angles" },
-              ] as const
-            ).map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setScreen(item.id)}
-                className={`rounded-full px-3 py-1 text-[11px] font-bold transition ${
-                  screen === item.id
-                    ? "bg-lime-400 text-black"
-                    : "bg-white/10 text-zinc-400 hover:text-white"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
           </div>
         </FadeReveal>
       </div>

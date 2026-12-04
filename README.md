@@ -54,16 +54,16 @@
 
 ---
 
-## Tech Stack
+## Tech Stack & Tools Used
 
-| Layer | Technology |
+| Category | Technologies |
 | :--- | :--- |
-| **Framework** | Next.js 16 (App Router), React 19, TypeScript |
-| **Styling & Motion** | Tailwind CSS v4, Framer Motion, Lenis Smooth Scroll, Lucide Icons |
-| **Database & ORM** | Prisma ORM + SQLite (`dev.db`) |
-| **Authentication** | Custom HTTP-only JWT (`jose`) + `bcryptjs` |
-| **Payments** | bKash Tokenized API, Nagad Merchant API, SSLCommerz Card API |
-| **QR & Passes** | `qrcode.react` |
+| **Frontend & UI** | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 |
+| **Animations & UX** | Framer Motion, Lenis Smooth Scroll, Lucide React Icons |
+| **Backend & Database** | Next.js Route Handlers, Prisma ORM, SQLite |
+| **Authentication & Security** | HTTP-only JWT (`jose`), `bcryptjs` Password Hashing |
+| **Payment Gateways** | bKash Tokenized Checkout API, Nagad Merchant API (RSA-SHA256), SSLCommerz 3D-Secure Card API |
+| **Passes & Utilities** | `qrcode.react` (Digital QR Gate Passes) |
 
 ---
 
@@ -90,38 +90,7 @@
 
 ## Demo Accounts
 
-| Role | Email | Password |
+| **Role** | **Email** | **Password** |
 | :--- | :--- | :--- |
 | **Player** | `rafi@turfx.bd` | `player123` |
 | **Admin** | `admin@turfx.bd` | `admin123` |
-
----
-
-## Environment Variables (`.env`)
-
-```env
-DATABASE_URL="file:./dev.db"
-JWT_SECRET="turfx-arena-sylhet-super-secret-2026-key"
-
-# bKash Merchant (set BKASH_MODE="live" with real credentials)
-BKASH_MODE="demo"
-BKASH_BASE_URL="https://tokenized.sandbox.bka.sh/v1.2.0-beta"
-BKASH_APP_KEY=""
-BKASH_APP_SECRET=""
-BKASH_USERNAME=""
-BKASH_PASSWORD=""
-
-# Nagad Merchant (set NAGAD_MODE="live" with real credentials)
-NAGAD_MODE="demo"
-NAGAD_BASE_URL="http://sandbox.mynagad.com:10080/remote-payment-gateway-1.0/api/dfs"
-NAGAD_MERCHANT_ID=""
-NAGAD_MERCHANT_NUMBER="01700000001"
-NAGAD_PUBLIC_KEY=""
-NAGAD_PRIVATE_KEY=""
-
-# SSLCommerz Card Gateway (set SSLCOMMERZ_MODE="live" with real credentials)
-SSLCOMMERZ_MODE="demo"
-SSLCOMMERZ_BASE_URL="https://sandbox.sslcommerz.com"
-SSLCOMMERZ_STORE_ID=""
-SSLCOMMERZ_STORE_PASS=""
-```
