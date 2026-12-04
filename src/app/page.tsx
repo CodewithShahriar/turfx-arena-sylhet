@@ -8,14 +8,16 @@ import {
   ArrowRight,
   Calendar,
   Zap,
-  Users,
   QrCode,
-  ShieldCheck,
   CloudRainWind,
-  Wallet,
   Trophy,
   Shield,
   Lock,
+  Shirt,
+  Sun,
+  Coffee,
+  Car,
+  DoorOpen,
 } from "lucide-react";
 import { FadeReveal, MagneticButton, TiltCard } from "@/components/Reveal";
 import { MultiAngleExplorer } from "@/components/MultiAngleExplorer";
@@ -490,34 +492,34 @@ export default function HomePage() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
-              icon: Wallet,
-              title: "30% bKash / Nagad Lock",
-              desc: "Reserve your slot online with just 30% advance via bKash or Nagad and pay the rest at the venue.",
+              icon: DoorOpen,
+              title: "AC Changing Rooms & Lockers",
+              desc: "Clean, air-conditioned changing rooms, fresh shower facilities, and secure lockers for every squad.",
             },
             {
-              icon: Users,
-              title: "Squad Split-Bill & RSVP",
-              desc: "Get an instant shareable match link for Messenger/WhatsApp so friends vote IN/OUT and see exact per-head cost.",
+              icon: Shirt,
+              title: "Pro Equipment Rental",
+              desc: "Need gear? Rent FIFA-grade match balls, sanitized neon bibs, turf boots, and goalkeeper gloves on-site.",
             },
             {
-              icon: QrCode,
-              title: "QR Gate Entry Pass",
-              desc: "Every confirmed booking generates a scannable digital QR pass for instant check-in at the arena.",
+              icon: Sun,
+              title: "Anti-Glare LED Floodlights",
+              desc: "60+ broadcast-grade overhead LED floodlights deliver crystal-clear daylight visibility for late-night matches.",
             },
             {
               icon: CloudRainWind,
               title: "100% Rain-Proof Indoor",
-              desc: "High-clearance insulated roof and anti-glare LED floodlights ensure your match never gets washed out.",
+              desc: "High-clearance insulated roof and all-weather drainage ensure your match never gets washed out.",
             },
             {
-              icon: Zap,
-              title: "Happy Hour 20% Off",
-              desc: "Automatic 20% discount on weekday/daytime slots between 10:00 AM and 4:00 PM for students & academies.",
+              icon: Coffee,
+              title: "Healthy Cafe & Juice Bar",
+              desc: "Refuel post-match with fresh cold-pressed juices, electrolyte hydration packs, protein shakes, and snacks.",
             },
             {
-              icon: ShieldCheck,
-              title: "Atomic Dual-Pitch Lock",
-              desc: "Field 1 (5v5) and Field 2 (7v7) run on independent database locks—zero double-booking ever.",
+              icon: Car,
+              title: "Dedicated Secure Parking",
+              desc: "Spacious, CCTV-monitored car and motorcycle parking right outside our Zindabazar entrance.",
             },
           ].map((item, idx) => (
             <FadeReveal key={item.title} delay={idx * 0.06}>
