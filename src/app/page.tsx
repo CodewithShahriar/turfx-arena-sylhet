@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { FadeReveal, MagneticButton, TiltCard } from "@/components/Reveal";
 import { MultiAngleExplorer } from "@/components/MultiAngleExplorer";
+import { MobileAppShowcase } from "@/components/MobileAppShowcase";
 import { useAuth } from "@/components/AuthContext";
 import { formatHourLabel } from "@/lib/constants";
 
@@ -469,6 +470,9 @@ export default function HomePage() {
           <MultiAngleExplorer />
         </FadeReveal>
       </section>
+
+      {/* MOBILE APP SHOWCASE */}
+      <MobileAppShowcase alphaOpen={liveCounts.alpha} betaOpen={liveCounts.beta} />
 
       {/* NEXT-GEN FEATURES GRID */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
