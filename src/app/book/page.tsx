@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -21,6 +21,8 @@ import {
   XCircle,
   DollarSign,
   Shield,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { BOOKING_ADDONS, formatHourLabel } from "@/lib/constants";
 import { useAuth } from "@/components/AuthContext";
@@ -102,7 +104,15 @@ function BookPageInner() {
   const { user, openAuthModal } = useAuth();
 
   const days = useMemo(() => getNext30Days(), []);
+  const dateScrollRef = useRef<HTMLDivElement>(null);
   const [selectedDate, setSelectedDate] = useState(days[0].value);
+
+  function scrollDates(dir: "left" | "right") {
+    dateScrollRef.current?.scrollBy({
+      left: dir === "left" ? -320 : 320,
+      behavior: "smooth",
+    });
+  }
   const [schedules, setSchedules] = useState<ScheduleGroup[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(true);
   const [activeTab, setActiveTab] = useState<"ALL" | "5v5" | "7v7">(
@@ -331,28 +341,51 @@ function BookPageInner() {
         </div>
       ) : null}
 
-      {/* Full-Month (30-Day) Date Selector Strip */}
-      <div className="mt-8 flex items-center gap-2.5 overflow-x-auto pb-3">
-        {days.map((d) => {
-          const active = selectedDate === d.value;
-          return (
-            <button
-              key={d.value}
-              type="button"
-              onClick={() => setSelectedDate(d.value)}
-              className={`shrink-0 rounded-2xl border px-4 py-2.5 text-left transition ${
-                active
-                  ? "border-emerald-400 bg-emerald-500/20 text-white shadow-lg shadow-emerald-950/50"
-                  : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-white"
-              }`}
-            >
-              <div className="text-xs font-bold">{d.label}</div>
-              <div className="font-mono text-[11px] opacity-80">{d.sub}</div>
-            </button>
-          );
-        })}
+      {/* Full-Month (30-Day) Date Selector Strip with Left/Right Arrows */}
+      <div className="mt-8 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => scrollDates("left")}
+          aria-label="Previous dates"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:border-emerald-400/50 hover:bg-emerald-500/15 hover:text-white"
+        >
+          <ChevronLeft className="h-4 w-4" />
+        </button>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 rounded-2xl border border-white/10 bg-black/40 px-3 py-2">
+        <div
+          ref={dateScrollRef}
+          className="flex flex-1 items-center gap-2.5 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {days.map((d) => {
+            const active = selectedDate === d.value;
+            return (
+              <button
+                key={d.value}
+                type="button"
+                onClick={() => setSelectedDate(d.value)}
+                className={`shrink-0 rounded-2xl border px-4 py-2.5 text-left transition ${
+                  active
+                    ? "border-emerald-400 bg-emerald-500/20 text-white shadow-lg shadow-emerald-950/50"
+                    : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-white"
+                }`}
+              >
+                <div className="text-xs font-bold">{d.label}</div>
+                <div className="font-mono text-[11px] opacity-80">{d.sub}</div>
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => scrollDates("right")}
+          aria-label="Next dates"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-zinc-300 transition hover:border-emerald-400/50 hover:bg-emerald-500/15 hover:text-white"
+        >
+          <ChevronRight className="h-4 w-4" />
+        </button>
+
+        <div className="hidden shrink-0 items-center gap-2 rounded-2xl border border-white/10 bg-black/40 px-3 py-2 sm:flex">
           <Calendar className="h-4 w-4 text-emerald-400" />
           <input
             type="date"
