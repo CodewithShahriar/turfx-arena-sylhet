@@ -226,13 +226,16 @@ export default function HomePage() {
       {/* ROLE-AWARE PERSONALIZED BAR (GUEST vs PLAYER vs ADMIN) */}
       <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
         {!user ? (
-          <div className="glass-card flex flex-col justify-between gap-4 rounded-3xl border border-white/10 p-5 sm:flex-row sm:items-center sm:p-6">
+          <div className="glass-card flex flex-col justify-between gap-4 rounded-3xl border border-emerald-500/20 bg-gradient-to-r from-emerald-950/35 via-[#0D1511] to-transparent p-5 sm:flex-row sm:items-center sm:p-6">
             <div>
-              <div className="text-xs font-bold uppercase tracking-widest text-zinc-400">
-                Guest Mode
+              <div className="text-xs font-bold uppercase tracking-widest text-emerald-400">
+                TurfX Players Club
               </div>
               <div className="font-display mt-1 text-lg font-bold text-white sm:text-xl">
-                Sign in as a <span className="text-emerald-400">Player</span> for Loyalty Points &amp; QR Passes, or <span className="text-lime-400">Admin</span> for Arena Controls
+                Sign in to earn{" "}
+                <span className="text-emerald-400">Loyalty Points</span>, manage
+                bookings &amp; unlock instant{" "}
+                <span className="text-lime-400">QR Gate Passes</span>
               </div>
             </div>
             <div className="flex shrink-0 gap-2.5">
@@ -240,7 +243,13 @@ export default function HomePage() {
                 onClick={() => openAuthModal("login")}
                 className="rounded-xl bg-gradient-to-r from-emerald-500 to-lime-400 px-5 py-2.5 text-xs font-extrabold text-black transition hover:brightness-110"
               >
-                Sign In / Switch Role
+                Member Sign In
+              </button>
+              <button
+                onClick={() => openAuthModal("register")}
+                className="rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/10"
+              >
+                Join Club
               </button>
             </div>
           </div>
