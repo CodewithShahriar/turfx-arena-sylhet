@@ -9,7 +9,7 @@ import { useAuth } from "./AuthContext";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/fields", label: "Pitches & Angles" },
+  { href: "/fields", label: "Pitches" },
   { href: "/book", label: "Book Slot" },
   { href: "/tournaments", label: "Tournaments" },
   { href: "/my-bookings", label: "My Passes" },
@@ -24,29 +24,29 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
       <div className="glass-card mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-lime-400 font-display text-lg font-black text-black shadow-lg shadow-emerald-500/25">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-lime-400 font-display text-lg font-black text-black shadow-lg shadow-emerald-500/25">
             TX
           </div>
-          <div>
+          <div className="whitespace-nowrap">
             <span className="font-display text-lg font-bold tracking-tight text-white">
               TurfX <span className="text-emerald-400">Arena</span>
             </span>
-            <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-widest text-zinc-400">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-zinc-400">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lime-400" />
-              Sylhet Indoor • 2 Pitches
+              Sylhet • Own The Night
             </div>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-0.5 lg:flex">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative rounded-xl px-3.5 py-2 text-sm font-medium transition ${
+                className={`relative whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-medium transition ${
                   active ? "text-white" : "text-zinc-400 hover:text-white"
                 }`}
               >
@@ -64,7 +64,7 @@ export function Navbar() {
           {user?.role === "ADMIN" && (
             <Link
               href="/admin"
-              className={`relative flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-medium transition ${
+              className={`relative flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-medium transition ${
                 pathname === "/admin"
                   ? "bg-lime-400/20 text-lime-300"
                   : "text-lime-400/80 hover:text-lime-300"
@@ -76,21 +76,21 @@ export function Navbar() {
           )}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
           {user ? (
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <Link
                 href={user.role === "ADMIN" ? "/admin" : "/my-bookings"}
-                className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs transition ${
+                className={`flex items-center gap-2 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs transition ${
                   user.role === "ADMIN"
                     ? "border-lime-400/40 bg-lime-400/15 text-lime-200 hover:bg-lime-400/25"
                     : "border-emerald-500/35 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25"
                 }`}
               >
                 {user.role === "ADMIN" ? (
-                  <Shield className="h-3.5 w-3.5 text-lime-400" />
+                  <Shield className="h-3.5 w-3.5 shrink-0 text-lime-400" />
                 ) : (
-                  <User className="h-3.5 w-3.5 text-emerald-400" />
+                  <User className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
                 )}
                 <span className="font-semibold text-white">{user.name.split(" ")[0]}</span>
                 <span
@@ -114,7 +114,7 @@ export function Navbar() {
           ) : (
             <button
               onClick={() => openAuthModal("login")}
-              className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white transition hover:border-emerald-500/50 hover:bg-emerald-500/10"
+              className="whitespace-nowrap rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white transition hover:border-emerald-500/50 hover:bg-emerald-500/10"
             >
               Sign In
             </button>
@@ -122,16 +122,16 @@ export function Navbar() {
 
           <Link
             href="/book"
-            className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-lime-400 px-4 py-2 text-sm font-bold text-black shadow-lg shadow-emerald-500/20 transition hover:brightness-110"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-emerald-500 to-lime-400 px-4 py-2 text-sm font-bold text-black shadow-lg shadow-emerald-500/20 transition hover:brightness-110"
           >
-            <CalendarCheck className="h-4 w-4" />
+            <CalendarCheck className="h-4 w-4 shrink-0" />
             Book Now
           </Link>
         </div>
 
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="rounded-xl border border-white/10 p-2 text-zinc-300 md:hidden"
+          className="rounded-xl border border-white/10 p-2 text-zinc-300 lg:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -143,7 +143,7 @@ export function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="glass-card mx-auto mt-2 max-w-7xl rounded-2xl p-4 md:hidden"
+            className="glass-card mx-auto mt-2 max-w-7xl rounded-2xl p-4 lg:hidden"
           >
             <div className="flex flex-col gap-1.5">
               {NAV_LINKS.map((link) => (
