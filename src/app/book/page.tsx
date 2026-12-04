@@ -121,6 +121,7 @@ function BookPageInner() {
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
   const [teamName, setTeamName] = useState("");
   const [squadCount, setSquadCount] = useState(10);
+  const [useLoyaltyDiscount, setUseLoyaltyDiscount] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<"BKASH" | "NAGAD" | "CARD">("BKASH");
   const [payFull, setPayFull] = useState(false);
 
@@ -198,7 +199,12 @@ function BookPageInner() {
     return sum + (found ? found.priceBdt : 0);
   }, 0);
 
-  const totalPrice = (selectedSlot?.priceBdt || 0) + addonsTotal;
+  const loyaltyDiscount =
+    useLoyaltyDiscount && (user?.loyaltyPoints || 0) >= 200 ? 200 : 0;
+  const totalPrice = Math.max(
+    500,
+    (selectedSlot?.priceBdt || 0) + addonsTotal - loyaltyDiscount
+  );
   const payableNow = payFull
     ? totalPrice
     : Math.round((totalPrice * 0.3) / 50) * 50;
@@ -226,6 +232,7 @@ function BookPageInner() {
           addons: selectedAddons,
           teamName,
           squadCount,
+          useLoyaltyDiscount,
         }),
       });
       const data = await res.json();
@@ -600,6 +607,26 @@ function BookPageInner() {
                     })}
                   </div>
                 </div>
+
+                {/* Loyalty Points Redemption */}
+                {user && (user.loyaltyPoints || 0) >= 200 && (
+                  <label className="flex cursor-pointer items-center justify-between rounded-xl border border-lime-400/35 bg-lime-400/10 p-3">
+                    <div>
+                      <div className="text-xs font-bold text-lime-300">
+                        Redeem 200 Loyalty Points
+                      </div>
+                      <div className="text-[11px] text-zinc-300">
+                        You have {user.loyaltyPoints} PTS • Instant ৳200 discount
+                      </div>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={useLoyaltyDiscount}
+                      onChange={(e) => setUseLoyaltyDiscount(e.target.checked)}
+                      className="h-4 w-4 accent-lime-400"
+                    />
+                  </label>
+                )}
 
                 {/* Payment Method & 30% Advance */}
                 <div>

@@ -89,7 +89,7 @@ export default function HomePage() {
             );
             setPlayerStats({
               totalMatches: active.length,
-              loyaltyPoints: active.length * 100,
+              loyaltyPoints: user.loyaltyPoints ?? active.length * 100,
               nextBooking: active[0] || null,
             });
           }
@@ -147,10 +147,8 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-200 drop-shadow sm:text-lg">
-              Two independent FIFA-grade indoor pitches in Zindabazar, Sylhet —{" "}
-              <strong className="text-white">Field 1 (5v5)</strong> &amp;{" "}
-              <strong className="text-white">Field 2 (7v7)</strong>. Lock your slot in seconds,
-              split bills with your squad, and walk in with a QR pass.
+              Two FIFA-grade indoor pitches in the heart of Zindabazar, Sylhet. Book your
+              matchday slot in seconds and play rain or shine.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -160,12 +158,6 @@ export default function HomePage() {
                   Reserve A Pitch
                   <ArrowRight className="h-4 w-4" />
                 </MagneticButton>
-              </Link>
-              <Link
-                href="/fields"
-                className="flex items-center gap-2 rounded-full border border-white/25 bg-black/35 px-7 py-4 text-sm font-semibold text-white backdrop-blur-xl transition hover:border-emerald-400/60 hover:bg-emerald-500/15"
-              >
-                5 Camera Angles
               </Link>
             </div>
           </motion.div>

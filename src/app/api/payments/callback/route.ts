@@ -46,6 +46,7 @@ export async function POST(req: Request) {
     }
 
     const isFull = booking.advancePaidBdt >= booking.totalPriceBdt;
+    const wasPending = booking.paymentStatus === "PENDING";
     const updated = await prisma.booking.update({
       where: { id: booking.id },
       data: {
@@ -57,6 +58,13 @@ export async function POST(req: Request) {
       },
       include: { field: true },
     });
+
+    if (wasPending) {
+      await prisma.user.update({
+        where: { id: booking.userId },
+        data: { loyaltyPoints: { increment: 100 } },
+      });
+    }
 
     return NextResponse.json({ booking: updated, trxID });
   } catch (err) {

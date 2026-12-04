@@ -12,7 +12,6 @@ const NAV_LINKS = [
   { href: "/fields", label: "Pitches" },
   { href: "/book", label: "Book Slot" },
   { href: "/tournaments", label: "Tournaments" },
-  { href: "/my-bookings", label: "My Passes" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -61,17 +60,29 @@ export function Navbar() {
               </Link>
             );
           })}
+          {user && user.role === "PLAYER" && (
+            <Link
+              href="/my-bookings"
+              className={`relative flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-semibold transition ${
+                pathname === "/my-bookings"
+                  ? "border border-emerald-500/30 bg-emerald-500/20 text-emerald-300"
+                  : "text-emerald-400/90 hover:text-emerald-300"
+              }`}
+            >
+              Player Dashboard
+            </Link>
+          )}
           {user?.role === "ADMIN" && (
             <Link
               href="/admin"
-              className={`relative flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-medium transition ${
+              className={`relative flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-semibold transition ${
                 pathname === "/admin"
                   ? "bg-lime-400/20 text-lime-300"
-                  : "text-lime-400/80 hover:text-lime-300"
+                  : "text-lime-400/90 hover:text-lime-300"
               }`}
             >
               <Shield className="h-3.5 w-3.5" />
-              Admin
+              Admin Dashboard
             </Link>
           )}
         </nav>
@@ -160,13 +171,22 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
+              {user?.role === "PLAYER" && (
+                <Link
+                  href="/my-bookings"
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-xl px-4 py-2.5 text-sm font-semibold text-emerald-300 hover:bg-white/5"
+                >
+                  Player Dashboard
+                </Link>
+              )}
               {user?.role === "ADMIN" && (
                 <Link
                   href="/admin"
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-4 py-2.5 text-sm font-medium text-lime-300 hover:bg-white/5"
+                  className="rounded-xl px-4 py-2.5 text-sm font-semibold text-lime-300 hover:bg-white/5"
                 >
-                  Admin Console
+                  Admin Dashboard
                 </Link>
               )}
               <div className="mt-2 flex gap-2 border-t border-white/10 pt-3">

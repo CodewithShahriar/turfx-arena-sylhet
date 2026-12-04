@@ -10,6 +10,7 @@ export interface AuthUser {
   email: string;
   phone: string;
   role: "PLAYER" | "ADMIN";
+  loyaltyPoints?: number;
 }
 
 interface AuthContextType {

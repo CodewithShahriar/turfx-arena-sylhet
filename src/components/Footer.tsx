@@ -15,10 +15,8 @@ export function Footer() {
             </span>
           </div>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-400">
-            Sylhet&apos;s premier climate-ready indoor turf complex featuring two independent
-            FIFA-grade pitches — <strong className="text-zinc-200">Arena Alpha (5v5)</strong>{" "}
-            and <strong className="text-zinc-200">Arena Beta (7v7)</strong> — with live
-            bKash/Nagad/Card slot locking, QR entry passes, and squad split-bill links.
+            Sylhet&apos;s premier indoor football arena at Zindabazar—engineered with
+            FIFA-grade turf, pro floodlights, and seamless online booking.
           </p>
           <div className="mt-5 flex flex-wrap gap-4 text-xs text-zinc-400">
             <span className="flex items-center gap-1.5">

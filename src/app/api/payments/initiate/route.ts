@@ -28,6 +28,7 @@ export async function POST(req: Request) {
       addons = [],
       teamName = "",
       squadCount = 10,
+      useLoyaltyDiscount = false,
     } = body;
 
     if (!fieldId || !date || typeof hour !== "number" || hour < 6 || hour > 23) {
@@ -77,7 +78,22 @@ export async function POST(req: Request) {
       }
     }
 
-    const totalPriceBdt = pitchPrice + addonsTotal;
+    let loyaltyDiscount = 0;
+    if (useLoyaltyDiscount) {
+      const dbUser = await prisma.user.findUnique({
+        where: { id: user.userId },
+        select: { loyaltyPoints: true },
+      });
+      if ((dbUser?.loyaltyPoints || 0) >= 200) {
+        loyaltyDiscount = 200;
+        await prisma.user.update({
+          where: { id: user.userId },
+          data: { loyaltyPoints: { decrement: 200 } },
+        });
+      }
+    }
+
+    const totalPriceBdt = Math.max(500, pitchPrice + addonsTotal - loyaltyDiscount);
     const advancePaidBdt = payFull
       ? totalPriceBdt
       : Math.round((totalPriceBdt * 0.3) / 50) * 50;

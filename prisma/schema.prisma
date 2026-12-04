@@ -8,14 +8,15 @@ datasource db {
 }
 
 model User {
-  id           String    @id @default(cuid())
-  name         String
-  email        String    @unique
-  phone        String    @unique
-  passwordHash String
-  role         String    @default("PLAYER") // PLAYER | ADMIN
-  bookings     Booking[]
-  createdAt    DateTime  @default(now())
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  phone         String    @unique
+  passwordHash  String
+  role          String    @default("PLAYER") // PLAYER | ADMIN
+  loyaltyPoints Int       @default(200)
+  bookings      Booking[]
+  createdAt     DateTime  @default(now())
 }
 
 model Field {
